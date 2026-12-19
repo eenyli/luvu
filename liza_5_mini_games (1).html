@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#180d1d">
+<title>Пять маленьких историй для Лизы</title>
+<style>
+:root{--pink:#ff789f;--soft:#ffd2df;--ink:#1b1024}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;
+background:radial-gradient(ellipse at 50% 12%,#69334f 0,#34203f 44%,#160f20 100%);display:grid;place-items:center}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:43px 43px}
+.card{position:relative;width:min(94vw,460px);min-height:min(700px,94svh);padding:26px 22px;border:1px solid #ffffff24;border-radius:30px;
+background:linear-gradient(155deg,#ffffff13,#ffffff06);box-shadow:0 24px 80px #08051088;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.hidden{display:none!important}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f6c6d9;margin-bottom:12px}
+h1{font-size:clamp(27px,7vw,34px);line-height:1.13;margin:6px 0 12px}
+p{color:#f2dce9;line-height:1.55;font-size:15px;margin:7px 0 19px}
+button{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(100deg,#ff86aa,#ffd0df);color:#481d34;font-size:15px;font-weight:800;box-shadow:0 8px 26px #ff78a933;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.55}
+.mini{font-size:12px;color:#d4b8ce;margin-top:16px}
+.progress{display:flex;gap:7px;justify-content:center;margin:0 0 18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#ffffff30}
+.dot.active{background:#ff9fbd;box-shadow:0 0 10px #ff9fbd}
+.stage{width:100%;height:300px;position:relative;border-radius:24px;background:#120a1c45;border:1px solid #ffffff19;overflow:hidden;display:grid;place-items:center;touch-action:manipulation}
+.sticker{display:inline-grid;place-items:center;width:54px;height:54px}.button-icon{display:inline-grid;width:20px;height:20px;vertical-align:middle;margin-left:4px}.button-icon svg{width:100%;height:100%;display:block}.inline-icon{display:inline-grid;width:1.2em;height:1.2em;vertical-align:-.22em}.inline-icon svg{width:100%;height:100%}.sticker svg{width:100%;height:100%;display:block}.welcome-sticker{width:58px;height:58px}.bigheart{width:90px;height:90px;display:grid;place-items:center;line-height:1;cursor:pointer;user-select:none;filter:drop-shadow(0 0 8px #ff234e);transition:transform .35s ease,filter .35s ease;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.bigheart svg{width:100%;height:100%}.grow{width:var(--heart-size,120px)!important;height:var(--heart-size,120px)!important;filter:drop-shadow(0 0 22px #ff244f)!important}
+.burn{width:150px!important;height:150px!important;filter:drop-shadow(0 0 14px #ff5a22) drop-shadow(0 0 35px #ff173f)!important;animation:flame .55s infinite alternate}
+@keyframes flame{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1) rotate(3deg)}}
+.counter{font-weight:750;color:#ffd2df;margin:13px 0 0}
+.star{position:absolute;border:0;background:none;box-shadow:none;padding:0;font-size:30px;filter:drop-shadow(0 0 9px #ffe7a0);animation:twinkle 1s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.18);filter:drop-shadow(0 0 15px #fff1b8)}}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;padding:10px}
+.tile{height:clamp(58px,16vw,72px);border-radius:15px;background:#2f1d35;border:1px solid #f5b5cf;color:#70435f;box-shadow:inset 0 1px 0 #fff,0 5px 13px #09051235;padding:7px;display:grid;place-items:center}
+.tile .art{width:100%;height:100%;display:grid;place-items:center}
+.tile .art svg{width:100%;height:100%;max-width:58px;max-height:58px;display:block;overflow:visible}
+.tile:not(.open):not(.done){background:linear-gradient(145deg,#69445f,#37233f);border:1px solid #dca9c6;box-shadow:inset 0 0 0 3px #ffffff12,0 5px 13px #09051245}
+.tile:not(.open):not(.done)::after{content:'';width:30px;height:30px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='m32 5 7.5 18.5L59 26 44 38l4.5 20L32 47 15.5 58 20 38 5 26l19.5-2.5Z' fill='%23f3d89a' stroke='%239b826b' stroke-width='3'/%3E%3C/svg%3E");filter:drop-shadow(0 0 8px #ff9fbd)}
+.tile.done{background:#2f1d35;border-color:#ffb5ce;box-shadow:0 0 16px #ff9fbd66}
+
+.tile.open{background:#ff9dbb33;border-color:#ffc1d5}
+.constellation{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#ffffff16;border:1px solid #ffffff50;color:#ffe7a0;font-size:23px;box-shadow:0 0 16px #ffe9aa55}
+.node.done{background:#ffb6cd33;border-color:#ffb6cd;box-shadow:0 0 20px #ff9fbd}
+.heart-choice{font-size:37px;padding:7px;background:none;box-shadow:none}
+.choices{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding:14px}
+.quiz-option{min-height:76px;border-radius:17px;background:#ffffff16;border:1px solid #ffffff25;color:#fff;font-size:14px;font-weight:650;box-shadow:none;padding:12px}
+.quiz-option.correct{background:#ff9fbd38;border-color:#ffb8d0;box-shadow:0 0 22px #ff8bb755;animation:correctPop .55s ease}
+.quiz-option.wrong{background:#ffffff0b;border-color:#ffffff20;opacity:.65}
+@keyframes correctPop{0%{transform:scale(.92)}65%{transform:scale(1.07)}100%{transform:scale(1)}}
+.celebration svg{width:64px;height:64px}.result-sticker{width:100px;height:100px}.celebration{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;font-size:54px;animation:celebrate .9s ease forwards}
+@keyframes celebrate{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.8)}}
+.word-grid{display:grid;grid-template-rows:repeat(6,1fr);gap:5px;width:min(100%,280px);height:250px;padding:8px}
+.word-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.word-cell{display:grid;place-items:center;border:1px solid #ffffff35;border-radius:8px;background:#ffffff0b;font-size:21px;font-weight:800;text-transform:uppercase}
+.word-cell.hit{background:#478e72;border-color:#65c99a}.word-cell.present{background:#a98742;border-color:#e4c16e}.word-cell.miss{background:#514458;border-color:#74627b}
+.word-entry{display:flex;gap:8px;width:100%;margin-top:12px}
+.word-entry input{min-width:0;flex:1;border:1px solid #ffffff35;border-radius:14px;background:#ffffff12;color:white;padding:12px;font-size:18px;text-transform:uppercase;text-align:center;outline:none}
+.word-entry input::placeholder{color:#d2bbce}
+.timer-track{width:100%;height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;margin:6px 0}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#ff8eae,#ffe0e9);transform-origin:left}
+.falling-star svg{width:30px;height:30px;display:block}.falling-star{position:absolute;top:-40px;border:0;background:none;box-shadow:none;padding:0;font-size:30px;animation:falling 2.8s linear forwards;z-index:2}
+@keyframes falling{to{top:110%;transform:rotate(160deg)}}
+.vibe-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding:12px}
+.vibe-options button{min-height:75px;border-radius:17px;background:#ffffff16;border:1px solid #ffffff25;color:#fff;box-shadow:none}
+.vibe-options button:disabled{opacity:.7}
+.note{padding:18px;border:1px solid #ffc2d533;border-radius:20px;background:#ffffff0b}
+#feedback{min-height:24px;color:#ffd1df;font-size:13px;margin-top:8px}
+@media(max-height:700px){.card{min-height:96svh;padding:16px}.stage{height:260px}.mini{margin-top:8px}}
+</style>
+</head>
+<body><div class="stars"></div>
+<main class="card">
+<section id="welcome">
+  <div id="welcomeSticker" style="margin-bottom:10px"></div>
+  <div class="kicker">маленькое приключение</div>
+  <h1>Для тебя, Лиза</h1>
+  <p>Я приготовил пять маленьких игр.<br>Каждая — с частичкой тепла для тебя.</p>
+  <button id="begin">Начать <span class="button-icon" data-icon="flower"></span></button>
+  <div class="mini">игра, которую можно пройти одним пальцем</div>
+</section>
+
+<section id="play" class="hidden" style="width:100%">
+  <div class="progress" id="progress"></div>
+  <div class="kicker" id="gameKicker">Игра 1 из 5</div>
+  <h1 id="gameTitle"></h1>
+  <p id="gameDesc"></p>
+  <div class="stage" id="stage"></div>
+  <div class="counter" id="counter"></div>
+  <div id="feedback"></div>
+  <div style="margin-top:17px"><button id="continue" class="hidden">Дальше <span class="button-icon" data-icon="flower"></span></button></div>
+</section>
+
+<section id="final" class="hidden">
+  <div class="sticker result-sticker" style="filter:drop-shadow(0 0 20px #ff6d9d)" data-icon="heart"></div>
+  <div class="kicker">ты прошла все пять игр</div>
+  <h1>И вот что я хотел сказать…</h1>
+  <div class="note"><p style="font-size:18px;color:#fff;margin:0">Лиза, ты делаешь мой мир немного ярче. Спасибо, что ты есть.</p></div>
+  <p>Пусть эта маленькая вселенная напоминает тебе об этом.</p>
+  <button id="replay">Пройти ещё раз</button>
+  <div class="mini">с теплом</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const welcome=$('#welcome'),play=$('#play'),final=$('#final'),stage=$('#stage');
+let game=0,heartTaps=0,starsCaught=0,first=null,matches=0,choiceDone=false,fallTimer=null,starStart=0,starTicker=null;
+const points={heart:0,stars:0,memory:0,wordle:0,vibe:0}; // hidden score ledger; inspectable only in the source code
+const totalPoints=()=>Object.values(points).reduce((sum,n)=>sum+n,0);
+const games=[
+ {title:'Маленькое сердце',desc:'Нажимай на красное сердечко, пока оно не станет огромным.'},
+ {title:'Поймай звёзды',desc:'У тебя ровно 30 секунд. Лови падающие звёзды — каждая приносит очко.'},
+ {title:'Найди пары',desc:'Открой все восемь пар на поле 4 × 4.'},
+ {title:'Наше секретное слово',desc:'Угадай слово из пяти букв, связанное с нашей историей.'},
+ {title:'Кто из нас скорее…',desc:'Ответь на шесть вопросов и узнай, насколько совпадают наши вайбы.'}
+];
+function show(el){[welcome,play,final].forEach(x=>x.classList.add('hidden'));el.classList.remove('hidden')}
+function progress(){ $('#progress').innerHTML=games.map((_,i)=>`<span class="dot ${i===game?'active':''}"></span>`).join('') }
+function startGame(){
+ clearInterval(fallTimer);stage.innerHTML='';$('#continue').classList.add('hidden');$('#feedback').textContent='';
+ $('#gameKicker').textContent=`Игра ${game+1} из 5`;$('#gameTitle').textContent=games[game].title;$('#gameDesc').textContent=games[game].desc;
+ $('#counter').textContent='';progress();show(play);
+ [heartGame,starsGame,memoryGame,wordleGame,vibeGame][game]();
+}
+function advance(){game++;if(game>=5){show(final);return}startGame()}
+$('#begin').onclick=()=>{Object.keys(points).forEach(k=>points[k]=0);game=0;$('#continue').onclick=advance;startGame()};
+$('#continue').onclick=advance;
+$('#replay').onclick=()=>{game=0;startGame()};
+
+// 1. Growing heart -> glowing/burning heart
+function heartGame(){
+ heartTaps=0;const heart=document.createElement('div');heart.className='bigheart';heart.innerHTML=art.heart;heart.setAttribute('role','button');heart.setAttribute('aria-label','Нажми на сердце');
+ stage.appendChild(heart);$('#counter').textContent='Нажатий: 0 / 7';
+ heart.onclick=()=>{
+  if(heartTaps>=7)return;heartTaps++;
+  const size=64+heartTaps*10;heart.style.setProperty('--heart-size',size+'px');heart.classList.add('grow');
+  $('#counter').textContent=`Нажатий: ${heartTaps} / 7`;
+  if(heartTaps===7){points.heart=5;heart.classList.remove('grow');heart.classList.add('burn');heart.innerHTML=art.heart;$('#gameDesc').textContent='Вот каким большим стало это сердечко. И оно горит!';$('#feedback').textContent='Для тебя — самое яркое сердечко.';$('#continue').classList.remove('hidden')}
+ };
+}
+
+// 2. Tap stars that appear in the playfield
+function starsGame(){
+ starsCaught=0;starStart=Date.now();$('#counter').textContent='Звёзды: 0 · Осталось: 30 сек';
+ stage.innerHTML='';stage.style.display='block';stage.style.height='300px';
+ const track=document.createElement('div');track.className='timer-track';
+ const fill=document.createElement('div');fill.className='timer-fill';track.appendChild(fill);stage.appendChild(track);
+ const clock=document.createElement('div');clock.style.cssText='position:absolute;top:15px;right:14px;color:#ffe0eb;font-weight:800;z-index:3';clock.textContent='30';stage.appendChild(clock);
+ function spawn(){
+  if(Date.now()-starStart>=30000)return;
+  const s=document.createElement('button');s.className='falling-star';s.innerHTML=iconStar;
+  s.style.left=(5+Math.random()*84)+'%';s.style.animationDuration=(2.09+Math.random()*1.43)+'s';
+  stage.appendChild(s);
+  const expire=setTimeout(()=>s.remove(),3200);
+  s.onclick=()=>{clearTimeout(expire);if(!s.isConnected)return;s.remove();starsCaught++;points.stars=starsCaught;
+   $('#counter').textContent=`Поймано звёзд: ${starsCaught} · Осталось: ${Math.max(0,Math.ceil((30000-(Date.now()-starStart))/1000))} сек`};
+ }
+ spawn();fallTimer=setInterval(spawn,650);
+ starTicker=setInterval(()=>{
+  const elapsed=Date.now()-starStart,remaining=Math.max(0,30000-elapsed);
+  fill.style.width=(remaining/30000*100)+'%';clock.textContent=Math.ceil(remaining/1000);
+  $('#counter').textContent=`Поймано звёзд: ${starsCaught} · Осталось: ${Math.ceil(remaining/1000)} сек`;
+  if(remaining<=0){
+   clearInterval(fallTimer);clearInterval(starTicker);fallTimer=null;starTicker=null;
+   stage.querySelectorAll('.falling-star').forEach(s=>s.remove());
+   $('#feedback').textContent=`Время! Ты поймала ${starsCaught} звёзд — и заработала ${starsCaught} очков.`;
+   $('#continue').classList.remove('hidden');
+  }
+ },100);
+}
+
+// 3. Memory pairs
+const art={'heart':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 52C25 45 9 35 9 22c0-8 10-13 17-5l6 7 6-7c7-8 17-3 17 5 0 13-16 23-23 30Z" fill="#f58ba3" stroke="#9b536c" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 23c1-5 5-7 9-5" fill="none" stroke="#ffe8e9" stroke-width="3" stroke-linecap="round"/><path d="m45 10 2-4m5 8 4-1" stroke="#d58b9b" stroke-width="2" stroke-linecap="round"/></svg>`,'kiss':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32c7-8 14-8 22 0-8 8-15 8-22 0Z" fill="#e9829c" stroke="#98536a" stroke-width="2.4"/><path d="M34 32c7-8 14-8 22 0-8 8-15 8-22 0Z" fill="#f3a0ad" stroke="#98536a" stroke-width="2.4"/><path d="M29 20c-2-4 3-7 6-4 3-3 8 0 6 4l-6 7Z" fill="#f6a8b8" stroke="#98536a" stroke-width="2"/><path d="m12 14-3-4m10 1 1-5m34 14 4-3" stroke="#d58b9b" stroke-width="2.2" stroke-linecap="round"/></svg>`,'home':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m8 29 24-19 24 19" fill="none" stroke="#8d6571" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 27v27h36V27L32 13Z" fill="#f4c9a9" stroke="#8d6571" stroke-width="2.8" stroke-linejoin="round"/><path d="M27 54V38q5-7 10 0v16" fill="#c98d83" stroke="#8d6571" stroke-width="2.2"/><rect x="18" y="33" width="7" height="8" rx="2" fill="#b9d4d0" stroke="#8d6571" stroke-width="1.5"/><path d="m46 12 1-5m4 8 4-2" stroke="#d59b83" stroke-width="2" stroke-linecap="round"/></svg>`,'flower':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30v25m0-10c-9-9-15-3-13 2 4 5 9 4 13-2Zm0 4c8-9 15-4 13 1-4 5-9 4-13-1Z" fill="#a8c59b" stroke="#718b6d" stroke-width="2.2" stroke-linejoin="round"/><g fill="#f5b5c5" stroke="#a86c80" stroke-width="2"><ellipse cx="32" cy="15" rx="7" ry="10"/><ellipse cx="43" cy="24" rx="7" ry="10" transform="rotate(65 43 24)"/><ellipse cx="21" cy="24" rx="7" ry="10" transform="rotate(-65 21 24)"/><ellipse cx="25" cy="11" rx="7" ry="10" transform="rotate(-35 25 11)"/><ellipse cx="39" cy="11" rx="7" ry="10" transform="rotate(35 39 11)"/></g><circle cx="32" cy="21" r="5" fill="#f4d58c" stroke="#a86c80" stroke-width="1.8"/></svg>`,'letter':`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="15" width="46" height="35" rx="5" fill="#fff0d9" stroke="#9d7880" stroke-width="2.6"/><path d="m11 19 21 17 21-17" fill="none" stroke="#c58b91" stroke-width="2.5" stroke-linecap="round"/><path d="m11 47 15-13m27 13L38 34" fill="none" stroke="#c58b91" stroke-width="2.2"/><path d="M32 33c-4-4-9-8-9-12 0-4 5-6 9-1 4-5 9-3 9 1 0 4-5 8-9 12Z" fill="#e98da2" stroke="#9d596e" stroke-width="1.8"/></svg>`,'coffee':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 25h34v20c0 6-5 9-17 9s-17-3-17-9Z" fill="#f2d5bd" stroke="#8e6d69" stroke-width="2.6"/><path d="M47 29h5c8 0 7 13-5 13" fill="none" stroke="#8e6d69" stroke-width="2.6"/><path d="M18 24c-3-5 3-6 0-11m12 11c-3-5 3-6 0-11m12 11c-3-5 3-6 0-11" fill="none" stroke="#c58c85" stroke-width="2.2" stroke-linecap="round"/><path d="M26 34c4-5 9-5 13 0-4 5-9 5-13 0Z" fill="#bd7a73"/></svg>`,'moon':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43 11c-13 3-20 18-13 30 5 9 16 12 25 7-5 8-16 12-27 8C12 50 7 35 14 22 20 11 33 6 43 11Z" fill="#f3d89a" stroke="#9b826b" stroke-width="2.5" stroke-linejoin="round"/><path d="m45 14 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#e9b9a2"/><circle cx="17" cy="12" r="2" fill="#d5a5a9"/><circle cx="53" cy="39" r="2" fill="#d5a5a9"/></svg>`,'cat':`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 25 12 10l14 8q6-3 12 0l14-8-1 16c5 7 4 18-2 23-8 7-26 7-34 0-6-5-7-17-2-24Z" fill="#e9c9b2" stroke="#8e7270" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 33q3 3 6 0m7 0q3 3 6 0" fill="none" stroke="#765c60" stroke-width="2.4" stroke-linecap="round"/><path d="m29 40 3 3 3-3" fill="none" stroke="#b87580" stroke-width="2" stroke-linecap="round"/><path d="M10 37 22 39m-12 5 12-2m32-5-12 2m12 3-12-1" stroke="#9b7a77" stroke-width="1.5" stroke-linecap="round"/><path d="M29 51q3-4 6 0" fill="none" stroke="#c98591" stroke-width="2"/></svg>`};
+
+const iconStar=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 5 7.5 18.5L59 26l-15 12 4.5 20L32 47 15.5 58 20 38 5 26l19.5-2.5Z" fill="#f3d89a" stroke="#9b826b" stroke-width="2.5" stroke-linejoin="round"/><path d="m46 7 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5Z" fill="#e9b9a2"/></svg>`;
+function icon(name,extra=''){return `<span class="sticker ${extra}">${name==='star'?iconStar:art[name]}</span>`}
+document.querySelector('#welcomeSticker').innerHTML=icon('moon','welcome-sticker');
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=art[el.dataset.icon]||iconStar;});
+function memoryGame(){
+const symbols=Object.keys(art);const deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+ first=null;matches=0;let lock=false;$('#counter').textContent='Пары: 0 / 8';
+ stage.innerHTML='';stage.style.display='block';stage.style.height='auto';stage.style.minHeight='290px';
+ const grid=document.createElement('div');grid.className='memory-grid';
+ deck.forEach((v,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML='';b.dataset.value=v;b.dataset.index=i;
+  const showArt=()=>{b.innerHTML=`<span class="art">${art[v]}</span>`};
+  b.onclick=()=>{if(lock||b.classList.contains('open')||b.classList.contains('done'))return;showArt();b.classList.add('open');
+   if(first===null){first=b;return}lock=true;
+   if(first.dataset.value===b.dataset.value){first.classList.add('done');b.classList.add('done');first=null;lock=false;matches++;points.memory=matches;$('#counter').textContent=`Пары: ${matches} / 8`;
+    if(matches===8){$('#feedback').textContent='Все восемь пар найдены!';$('#continue').classList.remove('hidden')}}
+   else{const old=first;first=null;setTimeout(()=>{old.innerHTML='';b.innerHTML='';old.classList.remove('open');b.classList.remove('open');lock=false},700)}
+  };grid.appendChild(b)});
+ stage.appendChild(grid);
+}
+
+// 4. Custom Wordle. Change secretWord to a personal five-letter word.
+const secretWord='МЕЧТА'; // Replace with a private 5-letter inside word.
+const wordClue='Подсказка: это слово связано с чем-то приятным.';
+let wordAttempts=0, wordFinished=false;
+function wordleGame(){
+ wordAttempts=0;wordFinished=false;stage.innerHTML='';stage.style.display='flex';stage.style.flexDirection='column';stage.style.alignItems='center';stage.style.justifyContent='center';stage.style.height='300px';
+ const target=secretWord.toLocaleUpperCase('ru-RU').replaceAll('Ё','Е');
+ const grid=document.createElement('div');grid.className='word-grid';stage.appendChild(grid);
+ const rows=[];
+ for(let r=0;r<6;r++){const row=document.createElement('div');row.className='word-row';const cells=[];
+  for(let c=0;c<5;c++){const cell=document.createElement('div');cell.className='word-cell';row.appendChild(cell);cells.push(cell)}
+  grid.appendChild(row);rows.push(cells)
+ }
+ const controls=document.createElement('div');controls.className='word-entry';
+ const input=document.createElement('input');input.maxLength=5;input.placeholder='5 букв';input.autocomplete='off';input.autocapitalize='characters';input.spellcheck=false;input.setAttribute('aria-label','Слово из пяти букв');
+ const submit=document.createElement('button');submit.textContent='Проверить';
+ controls.append(input,submit);stage.appendChild(controls);
+ $('#counter').textContent='Попытки: 0 / 6';$('#feedback').textContent=wordClue;
+ function submitGuess(){
+  if(wordFinished)return;
+  const guess=input.value.toLocaleUpperCase('ru-RU').replaceAll('Ё','Е').replace(/[^А-Я]/g,'');
+  if(guess.length!==5){$('#feedback').textContent='Нужно ввести ровно 5 русских букв.';return}
+  const cells=rows[wordAttempts];
+  for(let i=0;i<5;i++){
+   cells[i].textContent=guess[i];
+   if(guess[i]===target[i])cells[i].classList.add('hit');
+   else if(target.includes(guess[i]))cells[i].classList.add('present');
+   else cells[i].classList.add('miss');
+  }
+  wordAttempts++;$('#counter').textContent=`Попытки: ${wordAttempts} / 6`;input.value='';
+  if(guess===target){
+   wordFinished=true;points.wordle=Math.max(1,7-wordAttempts);$('#feedback').textContent=`Ты угадала! +${points.wordle} очков. Моё сердце сейчас тоже светится.`;
+   const burst=document.createElement('div');burst.className='celebration';burst.innerHTML=art.heart;stage.appendChild(burst);
+   submit.disabled=true;input.disabled=true;$('#continue').classList.remove('hidden');
+  }else if(wordAttempts>=6){
+   wordFinished=true;points.wordle=0;$('#feedback').textContent=`Почти! Загаданное слово: ${target}. В следующий раз точно получится.`;
+   submit.disabled=true;input.disabled=true;$('#continue').classList.remove('hidden');
+  }else{
+   $('#feedback').textContent='Зелёный — буква на месте, золотой — есть в слове, тёмный — её нет.';
+  }
+ }
+ submit.onclick=submitGuess;input.addEventListener('keydown',e=>{if(e.key==='Enter')submitGuess()});
+}
+// 5. Vibe Match. Edit the six prompts and egorAnswer before sharing the game.
+const vibeQuestions=[
+ {q:'Кто дольше собирается перед выходом?',options:['Лиза','Я'],egorAnswer:0},
+ {q:'Кто первым уснёт под фильм?',options:['Лиза','Я'],egorAnswer:1},
+ {q:'Кто чаще предлагает спонтанную прогулку?',options:['Лиза','Я'],egorAnswer:0},
+ {q:'Кто дольше выбирает, что заказать?',options:['Лиза','Я'],egorAnswer:1},
+ {q:'Кто первым начинает смеяться во время серьёзного разговора?',options:['Лиза','Я'],egorAnswer:0},
+ {q:'Кто скорее забудет, зачем зашёл в комнату?',options:['Лиза','Я'],egorAnswer:1}
+];
+let vibeIndex=0,vibeMatches=0;
+function vibeGame(){vibeIndex=0;vibeMatches=0;renderVibeQuestion()}
+function renderVibeQuestion(){
+ stage.innerHTML='';stage.style.display='block';stage.style.height='300px';
+ const item=vibeQuestions[vibeIndex];
+ $('#gameTitle').textContent='Кто из нас скорее…';
+ $('#gameDesc').textContent=item.q;
+ $('#counter').textContent=`Вопрос ${vibeIndex+1} / ${vibeQuestions.length} · Совпадений: ${vibeMatches}`;
+ const wrap=document.createElement('div');wrap.className='vibe-options';
+ item.options.forEach((label,i)=>{
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>{
+   if(wrap.dataset.answered)return;wrap.dataset.answered='yes';
+   const same=i===item.egorAnswer;
+   [...wrap.children].forEach((opt,j)=>{opt.disabled=true;if(j===item.egorAnswer)opt.classList.add('correct');if(j===i&&!same)opt.classList.add('wrong')});
+   if(same){vibeMatches++;const burst=document.createElement('div');burst.className='celebration';burst.innerHTML=art.heart;stage.appendChild(burst);$('#feedback').textContent='Совпадение! Вы подумали одинаково.'}
+   else $('#feedback').textContent=`А я выбрал: «${item.options[item.egorAnswer]}». В этом и прелесть — вы разные — и в этом прелесть.`;
+   $('#counter').textContent=`Вопрос ${vibeIndex+1} / ${vibeQuestions.length} · Совпадений: ${vibeMatches}`;
+   $('#continue').textContent=vibeIndex===vibeQuestions.length-1?'Узнать наш процент':'Следующий вопрос';
+   $('#continue').classList.remove('hidden');
+  };
+  wrap.appendChild(b);
+ });
+ stage.appendChild(wrap);$('#continue').classList.add('hidden');$('#feedback').textContent='';
+}
+function advance(){
+ if(game===4){
+  const percent=Math.round(vibeMatches/vibeQuestions.length*100);
+  points.vibe=vibeMatches*2;
+  $('#gameTitle').textContent=`Ваш вайб совпал на ${percent}%!`;
+  $('#gameDesc').textContent=`${vibeMatches} совпадений из ${vibeQuestions.length}. ${percent>=80?'Вы почти читаете мысли друг друга!':percent>=50?'У вас много общего — и ещё есть что открывать.':'Разные ответы — отличный повод узнать друг друга ещё лучше.'}`;
+  stage.innerHTML=`<div class="sticker result-sticker" style="animation:pulse 1s infinite">${art.heart}</div>`;
+  $('#counter').textContent=`Совпадение: ${percent}% · +${points.vibe} очков`;
+  $('#feedback').textContent='';$('#continue').textContent='Посмотреть финал';
+  $('#continue').onclick=()=>showEnding();
+  return;
+ }
+ game++;if(game>=5){showEnding();return}startGame();
+}
+function showEnding(){
+ clearInterval(fallTimer);clearInterval(starTicker);
+ const total=totalPoints();
+ let title,message;
+ if(total>=35){title='Невероятная команда!';message='Ты собрала целую гору очков. Кажется, вместе вам по силам всё — даже самые сложные уровни жизни.'}
+ else if(total>=22){title='Очень особенная пара';message='У вас много совпадений, тёплых моментов и маленьких побед. И это только начало.'}
+ else if(total>=10){title='Маленькие победы — большое тепло';message='Каждое пойманное сердечко и каждая найденная пара сделали эту игру чуточку ярче.'}
+ else{title='Главное — ты здесь';message='Очки — это просто игра. Самая важная часть — что эта маленькая история была создана именно для тебя.'}
+ show(final);
+ final.innerHTML=`<div class="sticker result-sticker">${art.heart}</div><div class="kicker">финал нашего приключения</div><h1>${title}</h1><p>${message}</p><div class="note"><p style="font-size:19px;color:#fff;margin:0">Твой результат: <strong>${total}</strong> очков</p><p style="font-size:13px;margin:8px 0 0">Сердце: ${points.heart} · Звёзды: ${points.stars} · Пары: ${points.memory} · Слово: ${points.wordle} · Vibe Match: ${points.vibe}</p></div><p>Лиза, ты — моё любимое совпадение.</p><button id="replay">Пройти ещё раз</button><div class="mini">с теплом</div>`;
+ $('#replay').onclick=()=>{Object.keys(points).forEach(k=>points[k]=0);game=0;startGame()};
+}
+</script></body></html>
